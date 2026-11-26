@@ -125,7 +125,12 @@
   const origFetch = window.fetch;
   if (typeof origFetch === "function") {
     window.fetch = function (input, init) {
-      let url = typeof input === "string" ? input : (input && input.url) || "";
+      let url =
+        typeof input === "string"
+          ? input
+          : input instanceof URL
+            ? input.href
+            : (input && input.url) || "";
       let body = init && init.body !== undefined ? init.body : undefined;
       const bodyStr = normalizeBodyString(body);
 

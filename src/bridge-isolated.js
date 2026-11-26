@@ -1,4 +1,5 @@
 (() => {
+  const ext = globalThis.browser ?? globalThis.chrome;
   const MESSAGE_SOURCE = "__X_ALG_BLOCKER__";
   const STORAGE_MIRROR_KEY = "__x_alg_blocker_enabled__";
 
@@ -19,7 +20,7 @@
     );
   }
 
-  chrome.storage.local
+  ext.storage.local
     .get({ enabled: true })
     .then((data) => {
       syncEnabledToPage(data.enabled);
@@ -28,7 +29,7 @@
       syncEnabledToPage(true);
     });
 
-  chrome.storage.onChanged.addListener((changes, areaName) => {
+  ext.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local" || !changes.enabled) return;
     syncEnabledToPage(changes.enabled.newValue);
   });

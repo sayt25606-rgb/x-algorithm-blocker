@@ -1,0 +1,11 @@
+{
+  "name": "x-algorithm-blocker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome and Firefox MV3 extension that blocks X feed algorithm behavioral telemetry.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check src/blocker-main.js && node --check src/bridge-isolated.js && node --check src/popup.js && node --check scripts/build.mjs",
+    "lint:firefox": "npx --yes web-ext lint --source-dir dist/firefox"
+  }
+}

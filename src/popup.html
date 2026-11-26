@@ -8,11 +8,21 @@
 </head>
 <body>
   <main class="container">
-    <span class="title">X Algorithm Blocker</span>
-    <label class="switch" aria-label="X Algorithm Blocker ON/OFF">
-      <input type="checkbox" id="toggle-enabled" />
-      <span class="slider"></span>
-    </label>
+    <div class="row">
+      <span class="title">X Algorithm Blocker</span>
+      <label class="switch" aria-label="X Algorithm Blocker ON/OFF">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div id="permission-banner" class="permission-banner" hidden>
+      <p id="permission-text" class="permission-text">
+        x.com / twitter.com へのアクセス権限が未許可です。
+      </p>
+      <button id="grant-permission" class="permission-btn" type="button">
+        アクセスを許可
+      </button>
+    </div>
   </main>
   <script src="popup.js"></script>
 </body>

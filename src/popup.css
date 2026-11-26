@@ -13,9 +13,51 @@ body {
 
 .container {
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+.permission-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #2f3336;
+  border-radius: 8px;
+  background: #16181c;
+}
+
+.permission-banner[hidden] {
+  display: none;
+}
+
+.permission-text {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8b98a5;
+}
+
+.permission-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #1d9bf0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.permission-btn:hover {
+  background: #1a8cd8;
 }
 
 .title {
